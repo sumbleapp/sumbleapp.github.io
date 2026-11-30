@@ -36,6 +36,7 @@
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    overflow-x: hidden;
   }
 
   .wrap { max-width: 680px; margin: 0 auto; padding: 56px 24px; flex: 1;
@@ -43,9 +44,13 @@
 
   /* The real icon, not four squares drawn in CSS — the divide quadrant is a
      rounded panel that overlaps the other two, and that is only visible in
-     the artwork itself. */
+     the artwork itself.
+     No filter: drop-shadow here — Safari on iOS draws it as a square behind
+     the icon instead of following the transparent corners. A border-radius
+     that matches the artwork plus a normal box-shadow is safe everywhere. */
   .mark { width: 92px; height: 92px; display: block; margin-bottom: 22px;
-          filter: drop-shadow(0 10px 26px rgba(0,0,0,.45)); }
+          border-radius: 23%;
+          box-shadow: 0 10px 26px rgba(0,0,0,.40); }
 
   h1 { font-size: 38px; font-weight: 800; letter-spacing: -.5px; }
   .tagline { font-size: 18px; color: var(--muted); font-weight: 600; margin-top: 4px; }
@@ -78,26 +83,60 @@
 
   /* Drifting operation signs, behind everything. */
   .ops { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+
+  /* translateX(-50%) makes `left` the centre of the glyph, so nothing hangs
+     off the right edge on a narrow screen. */
   .ops span {
     position: absolute; top: 0;
     font-family: 'Nunito', sans-serif; font-weight: 800;
     color: var(--teal); opacity: .16;
+    transform: translateX(-50%);
     animation: drift linear infinite;
   }
-  .ops span:nth-child(1) { left:  4%; font-size: 120px; animation-duration: 34s; animation-delay:  -4s }
-  .ops span:nth-child(2) { left: 19%; font-size: 180px; animation-duration: 47s; animation-delay: -20s; color: var(--ice); opacity:.13 }
-  .ops span:nth-child(3) { left: 33%; font-size:  90px; animation-duration: 28s; animation-delay:  -9s }
-  .ops span:nth-child(4) { left: 48%; font-size: 150px; animation-duration: 55s; animation-delay: -31s; color: var(--orange); opacity:.11 }
-  .ops span:nth-child(5) { left: 63%; font-size: 110px; animation-duration: 38s; animation-delay: -14s }
-  .ops span:nth-child(6) { left: 77%; font-size: 200px; animation-duration: 61s; animation-delay: -45s; color: var(--ice); opacity:.13 }
-  .ops span:nth-child(7) { left: 88%; font-size: 100px; animation-duration: 33s; animation-delay: -25s }
-  .ops span:nth-child(8) { left: 96%; font-size: 140px; animation-duration: 44s; animation-delay:  -7s; color: var(--orange); opacity:.11 }
+
+  /* Columns are evenly spaced so two glyphs never sit on top of each other,
+     and each delay is a different fraction of its own duration so they are
+     spread down the whole page instead of bunching in one band. */
+  .ops span:nth-child(1) { left:  6%; font-size: 120px; animation-duration: 34s; animation-delay:  -3s }
+  .ops span:nth-child(2) { left: 19%; font-size: 180px; animation-duration: 47s; animation-delay: -41s; color: var(--ice); opacity:.13 }
+  .ops span:nth-child(3) { left: 32%; font-size:  90px; animation-duration: 28s; animation-delay:  -7s }
+  .ops span:nth-child(4) { left: 45%; font-size: 150px; animation-duration: 55s; animation-delay: -36s; color: var(--orange); opacity:.11 }
+  .ops span:nth-child(5) { left: 58%; font-size: 110px; animation-duration: 38s; animation-delay: -10s }
+  .ops span:nth-child(6) { left: 71%; font-size: 200px; animation-duration: 61s; animation-delay: -46s; color: var(--ice); opacity:.13 }
+  .ops span:nth-child(7) { left: 84%; font-size: 100px; animation-duration: 33s; animation-delay: -17s }
+  .ops span:nth-child(8) { left: 96%; font-size: 140px; animation-duration: 44s; animation-delay: -31s; color: var(--orange); opacity:.11 }
 
   @keyframes drift {
-    from { transform: translateY(110vh) rotate(0deg) }
-    to   { transform: translateY(-40vh) rotate(24deg) }
+    from { transform: translateX(-50%) translateY(110vh) rotate(0deg) }
+    to   { transform: translateX(-50%) translateY(-40vh) rotate(24deg) }
   }
-  @media (prefers-reduced-motion: reduce) { .ops { display: none } }
+
+  /* Phones: the desktop sizes are so large that one glyph fills the screen
+     and reads as a flat patch rather than a symbol. Smaller and a touch
+     more visible. */
+  @media (max-width: 620px) {
+    .wrap { padding: 40px 20px }
+    h1 { font-size: 32px }
+    .ops span { opacity: .22; font-size: 72px }
+    .ops span:nth-child(2) { font-size: 96px; opacity: .18 }
+    .ops span:nth-child(4) { font-size: 84px; opacity: .16 }
+    .ops span:nth-child(6) { font-size: 104px; opacity: .18 }
+    .ops span:nth-child(8) { font-size: 80px; opacity: .16 }
+  }
+
+  /* Reduce Motion: keep the symbols, just stop them moving. Hiding them
+     left the page blank for anyone with that switch on. */
+  @media (prefers-reduced-motion: reduce) {
+    .ops span { animation: none; top: auto }
+    .ops span:nth-child(1) { top:  6% }
+    .ops span:nth-child(2) { top: 62% }
+    .ops span:nth-child(3) { top: 28% }
+    .ops span:nth-child(4) { top: 80% }
+    .ops span:nth-child(5) { top: 14% }
+    .ops span:nth-child(6) { top: 44% }
+    .ops span:nth-child(7) { top: 72% }
+    .ops span:nth-child(8) { top: 34% }
+  }
 </style>
 </head>
 <body>
