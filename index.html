@@ -5,79 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sumble — Daily Number Puzzle</title>
 <meta name="description" content="Sumble is a daily number puzzle for iPhone. Combine six numbers to reach the target. One new puzzle every day.">
+<meta name="theme-color" content="#102840">
+<link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --blue: #2d6396;
+    --blue:      #2d6396;
     --blue-deep: #204670;
-    --teal: #45b8c6;
-    --orange: #e4762f;
-    --yellow: #f0b93e;
-    --ink: #1d2733;
-    --muted: #65707e;
-    --bg: #f0f5fb;
+    --teal:      #45b8c6;
+    --orange:    #e4762f;
+    --yellow:    #f0b93e;
+    --ice:       #7fb4e4;
+
+    --bg-top:    #1a3e62;
+    --bg-bottom: #0f2440;
+    --ink:       #eaf2fb;
+    --muted:     #9db4cd;
+    --rule:      rgba(255,255,255,.12);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+
   body {
     font-family: 'Nunito', -apple-system, system-ui, sans-serif;
-    background: var(--bg);
+    background: linear-gradient(170deg, var(--bg-top), var(--bg-bottom) 70%);
+    background-attachment: fixed;
     color: var(--ink);
     line-height: 1.6;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
   }
-  .wrap { max-width: 680px; margin: 0 auto; padding: 56px 24px; flex: 1; }
 
-  .mark {
-    width: 84px; height: 84px; border-radius: 22px; overflow: hidden;
-    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
-    box-shadow: 0 8px 24px rgba(32,70,112,.22); margin-bottom: 22px;
-  }
-  .mark div { display: grid; place-items: center; color: #fff; font-size: 23px; font-weight: 800; }
-  .q1 { background: var(--teal); }
-  .q2 { background: var(--orange); }
-  .q3 { background: var(--yellow); }
-  .q4 { background: var(--blue); }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 56px 24px; flex: 1;
+          position: relative; z-index: 1; }
 
-  h1 { font-size: 34px; font-weight: 800; letter-spacing: -.4px; }
+  /* The real icon, not four squares drawn in CSS — the divide quadrant is a
+     rounded panel that overlaps the other two, and that is only visible in
+     the artwork itself. */
+  .mark { width: 92px; height: 92px; display: block; margin-bottom: 22px;
+          filter: drop-shadow(0 10px 26px rgba(0,0,0,.45)); }
+
+  h1 { font-size: 38px; font-weight: 800; letter-spacing: -.5px; }
   .tagline { font-size: 18px; color: var(--muted); font-weight: 600; margin-top: 4px; }
 
-  h2 { font-size: 19px; font-weight: 800; margin: 36px 0 10px; }
-  p { margin-bottom: 14px; }
+  h2 { font-size: 19px; font-weight: 800; margin: 38px 0 10px; color: var(--teal); }
+  p  { margin-bottom: 14px; }
   ul { margin: 0 0 14px 20px; }
   li { margin-bottom: 7px; }
+  strong { color: #fff; }
 
   .cta {
-    display: inline-block; margin-top: 26px;
-    background: var(--blue); color: #fff; text-decoration: none;
+    display: inline-block; margin-top: 28px;
+    background: var(--teal); color: #0d2233; text-decoration: none;
     font-weight: 800; font-size: 16px;
-    padding: 13px 26px; border-radius: 14px;
-    box-shadow: 0 6px 18px rgba(45,99,150,.3);
+    padding: 14px 28px; border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(69,184,198,.28);
+    transition: transform .15s ease, box-shadow .15s ease;
   }
-  .cta:hover { background: var(--blue-deep); }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(69,184,198,.36); }
 
-  a { color: var(--blue); }
+  a { color: var(--ice); }
 
   footer {
-    border-top: 1px solid #dbe4ef;
-    padding: 24px;
-    text-align: center;
-    font-size: 14px;
-    color: var(--muted);
+    border-top: 1px solid var(--rule);
+    padding: 24px; text-align: center;
+    font-size: 14px; color: var(--muted);
+    position: relative; z-index: 1;
   }
   footer a { margin: 0 8px; }
+
+  /* Drifting operation signs, behind everything. */
+  .ops { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .ops span {
+    position: absolute; top: 0;
+    font-family: 'Nunito', sans-serif; font-weight: 800;
+    color: var(--teal); opacity: .16;
+    animation: drift linear infinite;
+  }
+  .ops span:nth-child(1) { left:  4%; font-size: 120px; animation-duration: 34s; animation-delay:  -4s }
+  .ops span:nth-child(2) { left: 19%; font-size: 180px; animation-duration: 47s; animation-delay: -20s; color: var(--ice); opacity:.13 }
+  .ops span:nth-child(3) { left: 33%; font-size:  90px; animation-duration: 28s; animation-delay:  -9s }
+  .ops span:nth-child(4) { left: 48%; font-size: 150px; animation-duration: 55s; animation-delay: -31s; color: var(--orange); opacity:.11 }
+  .ops span:nth-child(5) { left: 63%; font-size: 110px; animation-duration: 38s; animation-delay: -14s }
+  .ops span:nth-child(6) { left: 77%; font-size: 200px; animation-duration: 61s; animation-delay: -45s; color: var(--ice); opacity:.13 }
+  .ops span:nth-child(7) { left: 88%; font-size: 100px; animation-duration: 33s; animation-delay: -25s }
+  .ops span:nth-child(8) { left: 96%; font-size: 140px; animation-duration: 44s; animation-delay:  -7s; color: var(--orange); opacity:.11 }
+
+  @keyframes drift {
+    from { transform: translateY(110vh) rotate(0deg) }
+    to   { transform: translateY(-40vh) rotate(24deg) }
+  }
+  @media (prefers-reduced-motion: reduce) { .ops { display: none } }
 </style>
 </head>
 <body>
 
+<div class="ops" aria-hidden="true">
+  <span>+</span><span>−</span><span>×</span><span>÷</span>
+  <span>×</span><span>+</span><span>÷</span><span>−</span>
+</div>
+
 <div class="wrap">
-  <div class="mark">
-    <div class="q1">+</div><div class="q2">×</div>
-    <div class="q3">−</div><div class="q4">÷</div>
-  </div>
+  <img class="mark" src="logo.png" alt="Sumble" width="92" height="92">
 
   <h1>Sumble</h1>
   <p class="tagline">A daily number puzzle for iPhone.</p>
@@ -115,35 +146,6 @@
   <a href="mailto:sumble.dev@gmail.com">Contact</a>
   <p style="margin-top:10px">© 2026 Aleksandra Milenković</p>
 </footer>
-<div class="ops" aria-hidden="true">
-  <span>+</span><span>−</span><span>×</span><span>÷</span>
-  <span>×</span><span>+</span><span>÷</span><span>−</span>
-</div>
 
-<style>
-  .wrap, footer { position: relative; z-index: 1; }
-
-  .ops { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-  .ops span {
-    position: absolute; top: 0;
-    font-family: 'Nunito', sans-serif; font-weight: 800;
-    color: var(--teal); opacity: .16;
-    animation: drift linear infinite;
-  }
-  .ops span:nth-child(1) { left:  4%; font-size: 120px; animation-duration: 34s; animation-delay:  -4s }
-  .ops span:nth-child(2) { left: 19%; font-size: 180px; animation-duration: 47s; animation-delay: -20s; color: var(--blue); opacity:.10 }
-  .ops span:nth-child(3) { left: 33%; font-size:  90px; animation-duration: 28s; animation-delay:  -9s }
-  .ops span:nth-child(4) { left: 48%; font-size: 150px; animation-duration: 55s; animation-delay: -31s; color: var(--orange); opacity:.09 }
-  .ops span:nth-child(5) { left: 63%; font-size: 110px; animation-duration: 38s; animation-delay: -14s }
-  .ops span:nth-child(6) { left: 77%; font-size: 200px; animation-duration: 61s; animation-delay: -45s; color: var(--blue); opacity:.10 }
-  .ops span:nth-child(7) { left: 88%; font-size: 100px; animation-duration: 33s; animation-delay: -25s }
-  .ops span:nth-child(8) { left: 96%; font-size: 140px; animation-duration: 44s; animation-delay:  -7s; color: var(--orange); opacity:.09 }
-
-  @keyframes drift {
-    from { transform: translateY(110vh) rotate(0deg) }
-    to   { transform: translateY(-40vh) rotate(24deg) }
-  }
-  @media (prefers-reduced-motion: reduce) { .ops { display: none } }
-</style>
 </body>
 </html>
