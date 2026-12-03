@@ -61,6 +61,10 @@
   li { margin-bottom: 7px; }
   strong { color: #fff; }
 
+  /* The page has one job, so the button that does it appears before any
+     scrolling — and again at the end, for anyone who read to the bottom. */
+  .cta.top { margin-top: 20px; margin-bottom: 4px; }
+
   .cta {
     display: inline-block; margin-top: 28px;
     background: var(--teal); color: #0d2233; text-decoration: none;
@@ -83,7 +87,6 @@
 
   /* Drifting operation signs, behind everything. */
   .ops { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-
   /* translateX(-50%) makes `left` the centre of the glyph, so nothing hangs
      off the right edge on a narrow screen. */
   .ops span {
@@ -93,7 +96,6 @@
     transform: translateX(-50%);
     animation: drift linear infinite;
   }
-
   /* Columns are evenly spaced so two glyphs never sit on top of each other,
      and each delay is a different fraction of its own duration so they are
      spread down the whole page instead of bunching in one band. */
@@ -152,6 +154,8 @@
   <h1>Sumble</h1>
   <p class="tagline">A daily number puzzle for iPhone.</p>
 
+  <a class="cta top" href="https://apps.apple.com/app/id6821947180">Download on the App Store</a>
+
   <p style="margin-top:22px">Six numbers. One target. Combine them with
   <strong>+ − × ÷</strong> until you land on it exactly. You don't have to use
   every number, and fewer moves is better.</p>
@@ -163,7 +167,7 @@
   <h2>Four ways to play</h2>
   <ul>
     <li><strong>Daily</strong> — one puzzle a day, build a streak</li>
-    <li><strong>Practice</strong> — endless puzzles, three difficulties</li>
+    <li><strong>Free play</strong> — endless puzzles, three difficulties</li>
     <li><strong>Rush</strong> — how many can you solve in two minutes?</li>
     <li><strong>Challenge</strong> — send a friend a code and you both get the same puzzle</li>
   </ul>
